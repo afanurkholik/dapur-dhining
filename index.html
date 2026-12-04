@@ -5,13 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dapur Dhining — Camilan Rumahan Khas Banyuwangi</title>
 <meta name="description" content="Dapur Dhining: keripik dendeng daun singkong (Original, Pedas Manis, Barbeque), keripik pisang cokelat, dan mini cup cake dari Banyuwangi. Bisa kirim ke luar kota.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dapur Dhining — Camilan Rumahan Khas Banyuwangi">
+<meta property="og:description" content="Keripik dendeng daun singkong, keripik pisang cokelat, dan mini cup cake. Ber-P-IRT, bisa kirim ke luar kota.">
+<meta property="og:image" content="https://helpful-fox-de74f8.netlify.app/img/og.jpg">
+<meta name="theme-color" content="#F7931E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: hangat, santai, rumahan — seperti IG @dapur_dhining
-   IDEA: etalase toko camilan rumahan; kemasan pouch berjejer di atas talenan kayu
-   PICTURE: tiga pouch Dapur Dhining di talenan, daun singkong, matahari penjemuran
+   IDEA: etalase toko camilan rumahan; foto kemasan asli berjejer di atas talenan kayu
+   PICTURE: tiga foto produk asli di talenan, daun singkong, matahari penjemuran
    COLOUR+TYPE: oranye brand, krem peach, hijau daun; Baloo 2 + Nunito
    LAYOUT: hero dua kolom, produk tiga kartu, proses, testimoni IG, cara order, FAQ */
 :root{--or:#F7931E;--or2:#E26B00;--cream:#FFF4DF;--peach:#FDDDA8;--leaf:#3F8F2E;--leaf2:#2E6B21;--ink:#3A2414;--mute:#7A5A43}
@@ -56,8 +61,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,244,223,.92);backdro
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin:28px 0 40px;font-weight:700;font-size:15px}
 .trust div{display:flex;align-items:center;gap:8px}
 .trust svg{width:22px;height:22px;flex:none}
-.scene{align-self:end}
-.scene svg{display:block;width:100%;height:auto}
+.scene{align-self:end;position:relative;aspect-ratio:620/470}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.ph{position:absolute;margin:0;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:6px solid #fff;background:#fff;box-shadow:0 18px 36px rgba(122,74,34,.28)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph.a{left:6%;top:38%;width:27%;transform:rotate(-6deg)}
+.ph.b{left:33%;top:22%;width:34%;z-index:2}
+.ph.c{left:67%;top:38%;width:27%;transform:rotate(6deg)}
+.best{position:absolute;z-index:3;left:50%;top:80%;transform:translate(-50%,-50%);background:var(--or2);color:#fff;font:800 15px/1 "Baloo 2",Nunito,sans-serif;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 0 #B85500}
 .sun{transform-origin:520px 90px;animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.sun{animation:none}.btn{transition:none}}
@@ -69,13 +80,18 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,244,223,.92);backdro
 .head p{max-width:46ch;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .card{background:var(--cream);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:14px;border:2px solid #F6E0BC}
-.card .pic{background:var(--peach);border-radius:20px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
-.card .pic svg{width:78%;height:auto;max-height:90%}
+.card .pic{margin:0;background:var(--peach);border-radius:20px;aspect-ratio:4/5;overflow:hidden}
+.card .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .2s}
+.spec{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;list-style:none;font-size:14px;font-weight:700}
+.spec li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--leaf);margin-right:6px;vertical-align:1px}
+.comp{font-size:14px}
 .card.hot{border-color:var(--or)}
 .tag{align-self:flex-start;background:var(--or2);color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px}
 .card p{color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{background:#fff;border:1.5px solid #EBC995;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.chips button{font:700 14px Nunito,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #EBC995;border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--or2);border-color:var(--or2);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
 .price{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px;border-top:1.5px dashed #EBC995}
 .price b{font-family:"Baloo 2",Nunito,sans-serif;font-size:28px;color:var(--or2);white-space:nowrap}
 .price small{color:var(--mute);font-weight:700;white-space:nowrap}
@@ -139,7 +155,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer a{color:#FFD9A8;font-weight:700;text-decoration:none;margin-right:18px}
 .float{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:#1FA855;display:none;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .float svg{width:30px;height:30px}
-@media(max-width:760px){.float{display:grid}}
+@media(max-width:760px){.float{display:grid;bottom:76px}}
 @media(min-width:761px){footer{padding-bottom:32px}}
 </style>
 </head>
@@ -153,17 +169,6 @@ footer a{color:#FFD9A8;font-weight:700;text-decoration:none;margin-right:18px}
     <symbol id="leaf" viewBox="0 0 120 120">
       <g fill="#3F8F2E"><path d="M60 62C40 52 22 30 26 8c18 10 32 30 34 54Z"/><path d="M60 62C80 52 98 30 94 8 76 18 62 38 60 62Z" fill="#4FA23A"/><path d="M60 64C38 66 14 58 4 40c20-4 42 4 56 24Z" fill="#4FA23A"/><path d="M60 64c22 2 46-6 56-24-20-4-42 4-56 24Z"/><path d="M60 64c-6 18-20 34-40 40 2-20 18-36 40-40Z" fill="#2E6B21"/><path d="M60 64c6 18 20 34 40 40-2-20-18-36-40-40Z"/></g>
       <path d="M60 64v46" stroke="#2E6B21" stroke-width="3" fill="none"/>
-    </symbol>
-    <symbol id="pouch" viewBox="0 0 160 220">
-      <path d="M14 22h132l-6 168c-1 14-10 22-24 22H44c-14 0-23-8-24-22Z" fill="var(--bag,#ECEFF1)"/>
-      <path d="M14 22h132l-1 18H15Z" fill="rgba(0,0,0,.08)"/>
-      <path d="M18 34h124" stroke="rgba(0,0,0,.18)" stroke-width="2"/>
-      <path d="M120 22h26l-6 168c-1 14-10 22-24 22h-4c12-2 16-10 17-22Z" fill="rgba(255,255,255,.35)"/>
-      <rect x="34" y="56" width="92" height="74" rx="10" fill="var(--win,#7A4A22)"/>
-      <g fill="rgba(0,0,0,.18)"><circle cx="54" cy="80" r="9"/><circle cx="84" cy="98" r="11"/><circle cx="108" cy="76" r="8"/><circle cx="64" cy="114" r="8"/><circle cx="104" cy="114" r="7"/></g>
-      <g fill="rgba(255,255,255,.18)"><circle cx="70" cy="70" r="6"/><circle cx="96" cy="88" r="5"/><circle cx="50" cy="102" r="5"/></g>
-      <rect x="28" y="142" width="104" height="38" rx="8" fill="#F7931E"/>
-      <text x="80" y="166" text-anchor="middle" font-family="Baloo 2,Nunito,sans-serif" font-weight="800" font-size="14" fill="#fff" textLength="88" lengthAdjust="spacingAndGlyphs">DAPUR DHINING</text>
     </symbol>
   </defs>
 </svg>
@@ -195,11 +200,11 @@ footer a{color:#FFD9A8;font-weight:700;text-decoration:none;margin-right:18px}
       <div class="trust">
         <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#F7931E"/><g stroke="#F7931E" stroke-width="2" stroke-linecap="round"><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g></svg>Dijemur di bawah matahari</div>
         <div><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z" fill="#E26B00"/><circle cx="6" cy="17.5" r="2" fill="#3A2414"/><circle cx="17" cy="17.5" r="2" fill="#3A2414"/></svg>Kirim luar kota &amp; luar Jawa</div>
-        <div><svg viewBox="0 0 24 24"><use href="#leaf" width="24" height="24"/></svg>Dari daun singkong</div>
+        <div><svg viewBox="0 0 24 24"><use href="#leaf" width="24" height="24"/></svg>Terdaftar P-IRT</div>
       </div>
     </div>
-    <div class="scene" aria-hidden="true">
-      <svg viewBox="0 0 620 470">
+    <div class="scene">
+      <svg viewBox="0 0 620 470" aria-hidden="true">
         <g class="sun"><circle cx="520" cy="90" r="46" fill="#FFC94A"/><g stroke="#FFC94A" stroke-width="8" stroke-linecap="round"><path d="M520 18v-14M520 162v14M448 90h-14M592 90h14M469 39l-10-10M571 141l10 10M469 141l-10 10M571 39l10-10"/></g></g>
         <use href="#leaf" x="-10" y="150" width="190" height="190" transform="rotate(-18 85 245)"/>
         <use href="#leaf" x="470" y="200" width="170" height="170" transform="rotate(16 555 285)"/>
@@ -207,11 +212,11 @@ footer a{color:#FFD9A8;font-weight:700;text-decoration:none;margin-right:18px}
         <rect x="30" y="400" width="560" height="44" rx="14" fill="#C98A4B"/>
         <rect x="30" y="400" width="560" height="10" rx="5" fill="#DDA466"/>
         <path d="M60 424h120M220 430h160M420 422h140" stroke="#B0763C" stroke-width="3" stroke-linecap="round"/>
-        <g style="--bag:#E9EDF0;--win:#5B6B2A"><use href="#pouch" x="70" y="150" width="180" height="250"/></g>
-        <g style="--bag:#F4F1EC;--win:#5A3218"><use href="#pouch" x="370" y="160" width="170" height="240"/></g>
-        <g style="--bag:#FFFFFF;--win:#6E7A2E"><use href="#pouch" x="210" y="110" width="200" height="290"/></g>
-        <g transform="translate(250 360)"><rect width="120" height="34" rx="17" fill="#E26B00"/><text x="60" y="23" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#fff">Best Seller</text></g>
       </svg>
+      <figure class="ph a"><img src="img/pisang-cokelat.webp" alt="Keripik Pisang Cokelat Dapur Dhining" width="800" height="1000"></figure>
+      <figure class="ph b"><img src="img/dendeng-original.webp" alt="Keripik Dendeng Daun Singkong rasa Original" width="800" height="1000"></figure>
+      <figure class="ph c"><img src="img/mini-cupcake.webp" alt="Mini Cup Cake Dapur Dhining" width="800" height="1000"></figure>
+      <span class="best">Best Seller</span>
     </div>
   </div>
 </section>
@@ -224,31 +229,37 @@ footer a{color:#FFD9A8;font-weight:700;text-decoration:none;margin-right:18px}
     </div>
     <div class="grid">
       <article class="card hot">
-        <div class="pic"><svg viewBox="0 0 200 220" aria-hidden="true"><g style="--bag:#fff;--win:#5B6B2A"><use href="#pouch" x="20" y="0" width="160" height="220"/></g></svg></div>
+        <figure class="pic"><img id="dendeng-img" src="img/dendeng-original.webp" alt="Keripik Dendeng Daun Singkong rasa Original" width="800" height="1000" loading="lazy"></figure>
         <span class="tag">Best seller</span>
         <h3>Keripik Dendeng Daun Singkong</h3>
-        <p>Camilan gurih dari daun singkong, renyah dan bikin nagih. Ada tiga pilihan rasa:</p>
-        <div class="chips"><span>Original</span><span>Pedas Manis</span><span>Barbeque</span></div>
+        <p>Camilan gurih dari daun singkong, renyah dan bikin nagih. Pilih rasanya untuk lihat kemasannya:</p>
+        <div class="chips" role="group" aria-label="Pilih rasa">
+          <button type="button" aria-pressed="true" data-img="img/dendeng-original.webp" data-alt="Keripik Dendeng Daun Singkong rasa Original">Original</button>
+          <button type="button" aria-pressed="false" data-img="img/dendeng-pedas-manis.webp" data-alt="Keripik Dendeng Daun Singkong rasa Pedas Manis">Pedas Manis</button>
+          <button type="button" aria-pressed="false" data-img="img/dendeng-bbq.webp" data-alt="Keripik Dendeng Daun Singkong rasa Barbeque">Barbeque</button>
+        </div>
+        <ul class="spec"><li>80 gr</li><li>Halal</li><li>P-IRT 2043510011126-28</li></ul>
+        <p class="comp">Komposisi: daun singkong, tapioka, rempah-rempah, garam, cabai.</p>
         <div class="price"><b>Rp15.000</b><small>per pack</small></div>
         <a class="btn wa" href="https://wa.me/qr/GN35J4QNPU3IC1" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pesan sekarang</a>
       </article>
       <article class="card">
-        <div class="pic"><svg viewBox="0 0 200 220" aria-hidden="true"><g style="--bag:#F4F1EC;--win:#4A2814"><use href="#pouch" x="20" y="0" width="160" height="220"/></g></svg></div>
+        <figure class="pic"><img src="img/pisang-cokelat.webp" alt="Keripik Pisang Cokelat Dapur Dhining" width="800" height="1000" loading="lazy"></figure>
         <span class="tag" style="background:#7A4A22">Penambah mood</span>
         <h3>Keripik Pisang Cokelat</h3>
         <p>Keripik pisang renyah berbalut cokelat. Teman rehat waktu lagi capek atau butuh semangat lagi.</p>
+        <ul class="spec"><li>150 gr</li><li>Halal</li><li>P-IRT 2043510061126-30</li></ul>
         <div class="price"><b>Rp15.000</b><small>per pack</small></div>
         <a class="btn wa" href="https://wa.me/qr/GN35J4QNPU3IC1" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pesan sekarang</a>
       </article>
       <article class="card">
-        <div class="pic"><svg viewBox="0 0 200 160" aria-hidden="true">
-          <g transform="translate(14 30)"><path d="M10 60h60l-8 54H18Z" fill="#F7931E"/><path d="M22 60l4 54M34 60l2 54M46 60l-2 54M58 60l-4 54" stroke="#E26B00" stroke-width="3"/><path d="M6 62c0-26 14-40 34-40s34 14 34 40Z" fill="#7A4A22"/><circle cx="40" cy="16" r="8" fill="#D9363E"/></g>
-          <g transform="translate(96 22)"><path d="M10 68h66l-9 58H19Z" fill="#FFF4DF"/><path d="M24 68l4 58M38 68l1 58M52 68l-2 58M66 68l-4 58" stroke="#EBC995" stroke-width="3"/><path d="M5 70c0-28 16-44 38-44s38 16 38 44Z" fill="#fff"/><path d="M18 50c8 6 16-6 24 0s16-6 26 0" stroke="#F7931E" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="43" cy="20" r="9" fill="#D9363E"/></g>
-        </svg></div>
+        <figure class="pic"><img src="img/mini-cupcake.webp" alt="Mini Cup Cake Dapur Dhining" width="800" height="1000" loading="lazy"></figure>
         <span class="tag" style="background:#3F8F2E">Manis lembut</span>
         <h3>Mini Cup Cake</h3>
         <p>Kue mungil yang lembut, pas buat camilan keluarga, teman ngopi, atau bingkisan kecil.</p>
-        <div class="price"><b>Rp20.000</b><small>per box</small></div>
+        <ul class="spec"><li>110 gr</li><li>P-IRT 2053510031126-29</li></ul>
+        <p class="comp">Komposisi: tepung terigu, gula, telur, mentega.</p>
+        <div class="price"><b>Rp20.000</b><small>per pack</small></div>
         <a class="btn wa" href="https://wa.me/qr/GN35J4QNPU3IC1" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pesan sekarang</a>
       </article>
     </div>
@@ -261,12 +272,12 @@ footer a{color:#FFD9A8;font-weight:700;text-decoration:none;margin-right:18px}
     <div>
       <span class="kicker" style="background:#fff">Kenapa Dapur Dhining</span>
       <h2>Dibuat seperti untuk keluarga sendiri</h2>
-      <p class="lead" style="margin-top:14px">Dapur Dhining adalah usaha camilan rumahan dari Banyuwangi. Kami olah sendiri di dapur, kami jemur di bawah matahari, lalu kami kemas rapat sebelum sampai ke tanganmu.</p>
+      <p class="lead" style="margin-top:14px">Dapur Dhining adalah usaha camilan rumahan dari Banyuwangi. Kami olah sendiri di dapur, kami jemur di bawah matahari, lalu kami kemas rapat lengkap dengan label P-IRT sebelum sampai ke tanganmu.</p>
     </div>
     <div class="steps">
       <div class="step"><svg viewBox="0 0 48 48"><use href="#leaf" width="48" height="48"/></svg><h3>Bahan sederhana</h3><p>Daun singkong dan pisang, bahan yang akrab di dapur Banyuwangi.</p></div>
       <div class="step"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="10" fill="#F7931E"/><g stroke="#F7931E" stroke-width="4" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/></g></svg><h3>Dijemur alami</h3><p>Proses penjemuran di bawah matahari, bisa kamu lihat di highlight IG kami.</p></div>
-      <div class="step"><svg viewBox="0 0 48 48"><path d="M10 8h28l-2 34H12Z" fill="#FDDDA8"/><path d="M10 8h28v6H10Z" fill="#F7931E"/><rect x="16" y="20" width="16" height="12" rx="3" fill="#7A4A22"/></svg><h3>Dikemas rapat</h3><p>Pakai kemasan pouch supaya tetap renyah selama perjalanan.</p></div>
+      <div class="step"><svg viewBox="0 0 48 48"><path d="M10 8h28l-2 34H12Z" fill="#FDDDA8"/><path d="M10 8h28v6H10Z" fill="#F7931E"/><rect x="16" y="20" width="16" height="12" rx="3" fill="#7A4A22"/></svg><h3>Izin P-IRT &amp; halal</h3><p>Setiap produk punya No. P-IRT. Kemasan dendeng dan keripik pisang cokelat berlogo halal.</p></div>
       <div class="step"><svg viewBox="0 0 48 48"><path d="M4 14h24v18H4zM28 20h8l6 6v6H28z" fill="#E26B00"/><circle cx="12" cy="34" r="4" fill="#3A2414"/><circle cx="34" cy="34" r="4" fill="#3A2414"/></svg><h3>Kirim ke mana saja</h3><p>Melayani pengiriman ke luar kota sampai luar Jawa.</p></div>
     </div>
   </div>
@@ -305,6 +316,7 @@ footer a{color:#FFD9A8;font-weight:700;text-decoration:none;margin-right:18px}
     <div class="faq">
       <details open><summary>Bisa kirim ke luar kota?</summary><p>Bisa. Dapur Dhining berlokasi di Banyuwangi dan melayani pengiriman ke luar kota sampai luar Jawa.</p></details>
       <details><summary>Keripik dendeng daun singkong ada rasa apa saja?</summary><p>Ada tiga rasa: Original, Pedas Manis, dan Barbeque.</p></details>
+      <details><summary>Apakah produknya sudah punya izin?</summary><p>Sudah. Nomor P-IRT tercantum di setiap kemasan: Keripik Dendeng Daun Singkong 2043510011126-28, Keripik Pisang Cokelat 2043510061126-30, dan Mini Cup Cake 2053510031126-29. Kemasan dendeng dan keripik pisang cokelat juga mencantumkan logo halal.</p></details>
       <details><summary>Order lewat mana?</summary><p>Kamu bisa chat kami lewat WhatsApp atau checkout di toko Shopee Dapur Dhining. Tombolnya ada di bagian atas dan bawah halaman ini.</p></details>
       <details><summary>Bisa pesan dalam jumlah banyak?</summary><p>Silakan chat WhatsApp kami untuk tanya jumlah, ketersediaan, dan ongkos kirimnya.</p></details>
     </div>
@@ -331,5 +343,15 @@ footer a{color:#FFD9A8;font-weight:700;text-decoration:none;margin-right:18px}
 </footer>
 
 <a class="float" href="https://wa.me/qr/GN35J4QNPU3IC1" target="_blank" rel="noopener" aria-label="Order via WhatsApp"><svg color="#fff"><use href="#i-wa"/></svg></a>
+<script>
+{
+  const img=document.getElementById('dendeng-img');
+  const btns=document.querySelectorAll('.chips button');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    img.src=b.dataset.img; img.alt=b.dataset.alt;
+  }));
+}
+</script>
 </body>
 </html>
