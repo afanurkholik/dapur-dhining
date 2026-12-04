@@ -80,7 +80,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,244,223,.92);backdro
 .head p{max-width:46ch;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .card{background:var(--cream);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:14px;border:2px solid #F6E0BC}
-.card .pic{margin:0;background:var(--peach);border-radius:20px;aspect-ratio:4/5;overflow:hidden}
+.card .pic{position:relative;margin:0;background:var(--peach);border-radius:20px;aspect-ratio:4/5;overflow:hidden}
 .card .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .2s}
 .spec{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;list-style:none;font-size:14px;font-weight:700}
 .spec li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--leaf);margin-right:6px;vertical-align:1px}
@@ -89,7 +89,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,244,223,.92);backdro
 .tag{align-self:flex-start;background:var(--or2);color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px}
 .card p{color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:700 14px Nunito,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #EBC995;border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer}
+.pic .chips{position:absolute;left:10px;right:10px;bottom:10px;flex-wrap:nowrap;justify-content:center;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(6px)}
+.chips button{font:700 13px Nunito,sans-serif;color:var(--ink);background:transparent;border:0;border-radius:999px;padding:0 11px;min-height:36px;cursor:pointer;white-space:nowrap}
 .chips button[aria-pressed=true]{background:var(--or2);border-color:var(--or2);color:#fff}
 .chips button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
 .price{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px;border-top:1.5px dashed #EBC995}
@@ -229,15 +230,16 @@ footer a{color:#FFD9A8;font-weight:700;text-decoration:none;margin-right:18px}
     </div>
     <div class="grid">
       <article class="card hot">
-        <figure class="pic"><img id="dendeng-img" src="img/dendeng-original.webp" alt="Keripik Dendeng Daun Singkong rasa Original" width="800" height="1000" loading="lazy"></figure>
+        <figure class="pic"><img id="dendeng-img" src="img/dendeng-original.webp" alt="Keripik Dendeng Daun Singkong rasa Original" width="800" height="1000" loading="lazy">
+          <div class="chips" role="group" aria-label="Pilih rasa">
+            <button type="button" aria-pressed="true" data-img="img/dendeng-original.webp" data-alt="Keripik Dendeng Daun Singkong rasa Original">Original</button>
+            <button type="button" aria-pressed="false" data-img="img/dendeng-pedas-manis.webp" data-alt="Keripik Dendeng Daun Singkong rasa Pedas Manis">Pedas Manis</button>
+            <button type="button" aria-pressed="false" data-img="img/dendeng-bbq.webp" data-alt="Keripik Dendeng Daun Singkong rasa Barbeque">Barbeque</button>
+          </div>
+        </figure>
         <span class="tag">Best seller</span>
         <h3>Keripik Dendeng Daun Singkong</h3>
-        <p>Camilan gurih dari daun singkong, renyah dan bikin nagih. Pilih rasanya untuk lihat kemasannya:</p>
-        <div class="chips" role="group" aria-label="Pilih rasa">
-          <button type="button" aria-pressed="true" data-img="img/dendeng-original.webp" data-alt="Keripik Dendeng Daun Singkong rasa Original">Original</button>
-          <button type="button" aria-pressed="false" data-img="img/dendeng-pedas-manis.webp" data-alt="Keripik Dendeng Daun Singkong rasa Pedas Manis">Pedas Manis</button>
-          <button type="button" aria-pressed="false" data-img="img/dendeng-bbq.webp" data-alt="Keripik Dendeng Daun Singkong rasa Barbeque">Barbeque</button>
-        </div>
+        <p>Camilan gurih dari daun singkong, renyah dan bikin nagih. Ada tiga rasa: Original, Pedas Manis, dan Barbeque.</p>
         <ul class="spec"><li>80 gr</li><li>Halal</li><li>P-IRT 2043510011126-28</li></ul>
         <p class="comp">Komposisi: daun singkong, tapioka, rempah-rempah, garam, cabai.</p>
         <div class="price"><b>Rp15.000</b><small>per pack</small></div>
